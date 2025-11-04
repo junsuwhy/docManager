@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  doc-manager:
+    build: .
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./projects:/app/projects:rw
+      - ./data:/app/data
+    environment:
+      - PROJECTS_PATH=/app/projects
+      - DATABASE_PATH=/app/data/search.db
+      - NODE_ENV=production
+    restart: unless-stopped
+
+# Optional: Meilisearch if needed for full-text search instead of SQLite
+#  meilisearch:
+#    image: getmeili/meilisearch:v1.5
+#    ports:
+#      - "7700:7700"
+#    volumes:
+#      - ./meili_data:/meili_data
+
+
